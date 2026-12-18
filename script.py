@@ -122,7 +122,13 @@ def main():
             continue
 
         img_match = re.search(r"background-image:url\('([^']+)'\)", item)
-        img_url = 'https:' + img_match.group(1) if img_match and 'telegram.org/img/emoji/' not in img_match.group(1) else None
+        img_url = 'https:' + img_maimg_url = None
+        if img_match and 'telegram.org/img/emoji/' not in img_match.group(1):
+            raw_img_url = img_match.group(1).strip()
+            if raw_img_url.startswith('//'):
+                img_url = 'https:' + raw_img_url
+            elif raw_img_url.startswith(('http://', 'https://')):
+                img_url = raw_img_urltch.group(1) if img_match and 'telegram.org/img/emoji/' not in img_match.group(1) else None
 
         print(f"🔄 معالجة المنشور {msg_id}...")
         fb_success = post_to_facebook(clean_text, img_url)
